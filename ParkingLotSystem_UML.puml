@@ -1,0 +1,110 @@
+@startuml
+title Parking Lot System - UML Class Diagram
+skinparam classAttributeIconSize 0
+
+class Main {
+  +main(args: String[]): void
+}
+
+class Vehicle {
+  -vehicleNumber: String
+  -vehicleType: String
+  -color: String
+  --
+  +Vehicle(vehicleNumber: String, vehicleType: String, color: String)
+  +getVehicleNumber(): String
+  +getPlateNumber(): String
+  +getVehicleType(): String
+  +getColor(): String
+  +displayInfo(): void
+  +toString(): String
+}
+
+class Car {
+  -numberOfDoors: int
+  --
+  +Car(vehicleNumber: String, color: String, numberOfDoors: int)
+  +getNumberOfDoors(): int
+  +setNumberOfDoors(numberOfDoors: int): void
+  +displayCarInfo(): void
+  +toString(): String
+}
+
+class Motorcycle {
+  -hasSidecar: boolean
+  --
+  +Motorcycle(vehicleNumber: String, color: String, hasSidecar: boolean)
+  +hasSidecar(): boolean
+  +setHasSidecar(hasSidecar: boolean): void
+  +displayMotorcycleInfo(): void
+  +toString(): String
+}
+
+class Truck {
+  -loadCapacity: double
+  --
+  +Truck(vehicleNumber: String, color: String, loadCapacity: double)
+  +getLoadCapacity(): double
+  +setLoadCapacity(loadCapacity: double): void
+  +displayTruckInfo(): void
+  +toString(): String
+}
+
+class ParkingLot {
+  -spots: ParkingSpot[]
+  --
+  +ParkingLot(size: int)
+  +displayAvailableSpots(): void
+  +parkVehicle(vehicle: Vehicle): void
+  +exitVehicle(spotNumber: int): void
+  +exitVehicleByPlate(plateNumber: String): void
+  +displayParkedVehicles(): void
+  +getAvailableSpotsCount(): int
+  +searchVehicleByPlate(plateNumber: String): void
+}
+
+class ParkingSpot {
+  -spotNumber: int
+  -isOccupied: boolean
+  -parkedVehicle: Vehicle
+  -currentTicket: Ticket
+  --
+  +ParkingSpot(spotNumber: int)
+  +getSpotNumber(): int
+  +isOccupied(): boolean
+  +getParkedVehicle(): Vehicle
+  +getCurrentTicket(): Ticket
+  +parkVehicle(vehicle: Vehicle): void
+  +exitVehicle(): void
+  +removeVehicle(): void
+  +toString(): String
+}
+
+class Ticket {
+  {static} -nextTicketId: int
+  -ticketId: int
+  -vehicle: Vehicle
+  -entryTime: LocalDateTime
+  -exitTime: LocalDateTime
+  -fee: double
+  {static} {final} -HOURLY_RATE: double
+  --
+  +Ticket(vehicle: Vehicle)
+  +closeTicket(): void
+  +getTicketId(): int
+  +getVehicle(): Vehicle
+  +getEntryTime(): LocalDateTime
+  +getExitTime(): LocalDateTime
+  +getFee(): double
+  +displayTicket(): void
+}
+
+Vehicle <|-- Car
+Vehicle <|-- Motorcycle
+Vehicle <|-- Truck
+ParkingLot "1" *-- "1..*" ParkingSpot : contains
+ParkingSpot "0..1" --> "1" Vehicle : parkedVehicle
+ParkingSpot "1" --> "0..1" Ticket : currentTicket
+Ticket "0..*" --> "1" Vehicle : vehicle
+Main ..> ParkingLot : uses
+@enduml
