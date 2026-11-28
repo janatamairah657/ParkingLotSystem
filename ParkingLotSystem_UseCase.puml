@@ -1,0 +1,47 @@
+@startuml
+left to right direction
+
+actor "Parking Lot User" as User
+
+rectangle "Parking Lot System" {
+
+    usecase "Park Vehicle" as UC1
+    usecase "Exit Vehicle" as UC2
+    usecase "Display Parking Spots" as UC3
+    usecase "Display Parked Vehicles" as UC4
+    usecase "View Available Spots Count" as UC5
+    usecase "Search Vehicle" as UC6
+}
+
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+User --> UC6
+
+@enduml
+
+@startuml
+left to right direction
+
+actor "Parking Lot User" as User
+
+rectangle "Parking Lot System" {
+
+    usecase "Park Vehicle" as UC1
+    usecase "Exit Vehicle" as UC2
+    usecase "Display Parking Spots" as UC3
+    usecase "Display Parked Vehicles" as UC4
+    usecase "View Available Spots Count" as UC5
+    usecase "Search Vehicle" as UC6
+}
+
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+User --> UC6
+
+@enduml
